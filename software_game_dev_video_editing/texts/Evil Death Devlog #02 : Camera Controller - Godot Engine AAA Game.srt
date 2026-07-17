@@ -16,9 +16,21 @@ Comment appréciez-vous le rendu final? Si vous avez des idées ou suggestions q
 Maintenant, comment j'ai fait pour implémenter le module de gestion de la camera du joueur?
 
 ---------------------------------------- Camera in AAA Games --------------------------
--> Camera definition
--> Camera rule
--> Camera importance
+Dans un jeu vidéo, la caméra est simplement le point de vue du joueur sur le monde du jeu. C'est un objet du jeu qui capture la scène 3D et l’affiche à l’écran.
+
+C’est elle qui décide ce que le joueur voit (angle de vue); d’où il le voit (sa position); et comment il le voit (zoom, rotation, mouvements).
+
+Dans Minecraft, la caméra peut être en première personne (vous voyez avec les yeux du personnage) ou en troisième personne (vous voyez votre personnage de derrière) ou encore dans le plan comme les jeux de plateforme ou jeux 2D.
+
+Dans Resident Evil 4, la caméra est souvent placée au-dessus de l’épaule, pour mieux viser. Dans God of War, elle suit le personnage de façon cinématographique.
+
+Imaginez ça comme un objectif de film invisible placé dans le monde du jeu. Le décor existe partout, mais le joueur ne voit que ce que cette caméra regarde.
+
+Elle guide l’attention, aide à comprendre l’espace, les ennemis, les objets et les actions autour du personnage.
+
+Elle joue aussi un rôle important dans l’ambiance : une caméra proche peut rendre une scène plus intense, tandis qu’une caméra large peut montrer l’environnement et donner un sentiment de liberté.
+
+En résumé, la caméra est l’outil qui relie le joueur au monde du jeu et influence directement son expérience de gameplay.
 
 ---------------------------------------- Camera Control implementation ----------------
 -> Talk about how I discover the base code of camera controller : https://godotengine.org/asset-library/asset/167
