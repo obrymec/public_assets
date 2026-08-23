@@ -33,12 +33,78 @@ Elle joue aussi un rôle important dans l’ambiance : une caméra proche peut r
 En résumé, la caméra est l’outil qui relie le joueur au monde du jeu et influence directement son expérience de gameplay.
 
 ---------------------------------------- Camera Control implementation ----------------
--> Talk about how I discover the base code of camera controller : https://godotengine.org/asset-library/asset/167
+Maintenant, revenons sur notre cher amis Godot.
 
--> Explain briefly, all features of the homemade camera control module.
+Il faut savoir que je suis parti d'un script de base qui avait déjà été développé dans la version 3 de Godot. Vous verrez le lien vers ce module dans la barre de description.
+
+Comme le script avait été écrit en version 3, et que mon projet actuel étant en version 4, j'ai été obligé de le re-écrire sur Godot 4 moi-même.
+
+Je me suis juste concencrer sur les parties importantes du code de base, que j'ai ensuite intégrer dans le module final.
+
+Alors, après avoir affronter vent et marré sur le module de gestion de la caméra du joueur, laissez-moi vous présentez en bref ses fonctionnalités.
+
+Tout d'abord, le booléen tout en haut ici sert à activer/désactiver complètement le module. Sans lui, la caméra est hors jeu.
+
+Il y a plusieurs sections : `Game Objects`, `Keys Control`, `Mouse Handling`, `Constraints` et `Collisions`.
+
+La section `Game Objects` contient les noeuds externe dont le module a besoin pour interagir dans l'arbre de la scène.
+
+C'est ici que la caméra native de Godot y est assignée pour être controlée par le module.
+
+La section `Keys Control` contient les instances des touches de commande pour manipuler la vue de la caméra autrement que par seulement les mouvements de la souris.
+
+C'est à ce niveau qu'on pourra par exemple, relier les touches de commande de l'analogue droit d'une manette de jeu aux mouvements respectives de la caméra.
+
+La section `Mouse Handling` s'occupe du mouvement de la caméra via le mouvement de la souris.
+
+A ce niveau, on peut ajusté la sensitivité et l'adoucissement du mouvement de la caméra. Il est également possible de désactiver l'influence de la souris sur le mouvement de la caméra.
+
+La section `Constraints` est destinée à la limitation du mouvement de la caméra sur les axes X et Y.
+
+A ce niveau, on peut agir sur la vitesse du mouvement et la position de vu de la caméra par rapport à sa cible qui est ici dans notre cas, le joueur.
+
+Et pour finir, la section `Collisions` se charge de faire en sorte que la caméra native de Godot ne passe pas à travers les objets de la scène.
+
+Pourquoi, parce que cela peut gèner le joueur final au cours de son gameplay.
+
+Ce module offre une API et des événements relatifs pour permettre à n'importe quel développeur de le consommer et de l'intégrer proprement dans son projet.
+
+Voilà ce que fait en générale le module de gestion dynamique des mouvements de la caméra par rapport à une cible donnée.
+
+Il se peut que de nouvelles fonctionnalités soient développées en plus. Dans l'immédiat et en fonction des bésoins, c'est ce qui a été fait pour le moment.
+
+Si vous avez des idées d'amélioration ou de fonctionnalités sur le module, vous pouvez m'en faire part dans les commentaires. Je suis ouvert à toute discussion.
 
 ---------------------------------------- Base Locomotion Improvement ------------------
--> Talk briefly about implementation and integration of NC_DirectionalCollision module and show its result in realtime.
+J'ai fait de petites améliorations dans la manipulation du joueur. J'ai ajouter un système de bloquage de contrôles lorsque le joueur est trop proche d'un mur ou d'un obstacle.
 
--> Si vous avez aimer la vidéo, n'oubliez pas la liker et de vous abonnez si cela n'est pas déjà fait. On se retrouve à la prochaine vidéo.
+Pour illustrer ce que je dis, observer bien l'exécution du jeu actuel. Vous Voyez qu'a chaque fois que le joueur est trop proche d'un mur quelconque, il n'avance plus.
+
+C'est vrai que cela ne se vois pas trop vu d'ici, mais c'est ce qui se passe littéralement. Mes commandes ne répondent plus une fois en face du mur.
+
+Attention, quand je dis mes commandes ne répondent plus, je fais allusion uniquement aux commandes allant dans la direction du mur en question.
+
+Donc, durant la manipulation du joueur, lorsqu'il fait fasse à un obstacle succeptible de lui barrer le passage, les commandes qui contrôlent le joueur allant dans la direction de l'obstacle sont désactivées.
+
+Les autres commandes qui ne sont pas fasse à un obstacle restent active pour permettre à celui qui joue le jeu, de se sortir du cul-de-sac.
+
+J'espère que vous avez bien compris ce que ce système fait en générale. C'est grâce à un module que j'ai nommé `NC_DirectionalCollision`.
+
+Il y a plusieurs scripts qui forment sont implémentation un peu comme la caméra. Sauf que sont rôle est de juste faire le comportement que j'ai expliqué tout à l'heure.
+
+Je ne vais pas entrer dans les détails du code et du fonctionnement car, ce n'est pas l'objectif de cette vidéo.
+
+Sachez que j'ai tiré ce système du jeu Resident Evil 2 (Remake). Si vous avez joué à ce jeu, vous verrez exactement ce que j'ai expliqué. C'est une fonctionnalité qui passe souvent inaperçu lors des sessions de Gameplay.
+
+Je voulais juste vous montrez cela, car ça touche au système de locomotion de base de notre joueur que j'ai fais dans la vidéo précédante par rapport à ce projet.
+
+D'ailleur à ce sujet, j'ai constaté que je vous avez beaucoup réagit et même trouvez un bug sur le blending de certaines animations. J'aprécis beaucoup votre soutient et vos retours sur certains points techniques.
+
+Si vous n'avez pas vu la vidéo précédante, je vous invite à y jeté un coup d'oeil. Vous verrez son lien dans la barre de description.
+
+Comme je l'ai dis dans la vidéo précédante, le code source du projet sera disponible à la fin de son développement. Mais, accrochez car l'aventure risque d'être longue.
+
+Je dis ça parce qu'il y a plusieurs choses qu'on verra dans le développement de ce jeu. Je partagerai avec vous les problèmes, les erreurs à éviter ainsi que des actuces techniques et pratiques dans le développement d'un jeu Triple A sur le moteur Godot.
+
+Bon! ça sera tout pour cette vidéo. Si vous avez aimer la vidéo, n'oubliez pas la liker et de vous abonnez si cela n'est pas déjà fait. On se retrouve à la prochaine vidéo.
 
