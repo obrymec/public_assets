@@ -1,0 +1,21 @@
+----------------------------------------- Introduction --------------------------------------
+Salut! c'est Obrymec, aujourd'hui nous allons voir comment peut-on naviguer dans une scène Blender comme des débutants. Vous allez voir. C'est très très simple.
+
+La dernière fois j'ai démontrer que Blender n'était qu'en faites qu'un ensemble d'éditeurs de travaille et que chaque éditeur peut être rendu dans un conteneur.
+
+C'est exactement ce qu'on a fait dans la vidéo précédente avec des manipulations concrètes et simple à comprendre. Et c'est d'ailleur sur cette même lancer que sera fait cette vidéo.
+
+Si vous n'avez pas vue la vidéo précédente, vous pouvez aller la voir à partir de la description de cette vidéo, si vous êtes interessez.
+
+Cette vidéo sera la plus courte que possible car Blender est immense, il est vasque. Donc il y une tonne de choses à apprendre et je ne veux pas vous ayez beaucoup trop de choses a assimiler d'un coup.
+
+C'est d'ailleur ce que je ferai sur les prochaines vidéos. Dites-moi si ce format de production vous convient.
+
+----------------------------------- Viewport Navigation Part 1 -------------------------------
+
+Bon, treve de bavardage et attaquons le vif du sujet. J'espère que vous avez déjà installer Blender. La version de Blender que j'utilise pour ce tutoriel est le 5.5.1.
+
+- Talk about Standard quick nativation control on the viewport.
+- Talk about Focal Length, Clip Start and Clip End, View Lock and View Menu.
+
+
