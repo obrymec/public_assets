@@ -1,21 +1,65 @@
 ----------------------------------------- Introduction --------------------------------------
 Salut! c'est Obrymec, aujourd'hui nous allons voir comment peut-on naviguer dans une scène Blender comme des débutants. Vous allez voir. C'est très très simple.
 
-La dernière fois j'ai démontrer que Blender n'était qu'en faites qu'un ensemble d'éditeurs de travaille et que chaque éditeur peut être rendu dans un conteneur.
+La dernière fois j'ai démontré que Blender n'était qu'en fait qu'un ensemble d'éditeurs de travail et que chaque éditeur peut être rendu dans un conteneur.
 
-C'est exactement ce qu'on a fait dans la vidéo précédente avec des manipulations concrètes et simple à comprendre. Et c'est d'ailleur sur cette même lancer que sera fait cette vidéo.
+C'est exactement ce qu'on a fait dans la vidéo précédente avec des manipulations concrètes et simples à comprendre. Et c'est d'ailleurs sur ce même lancer que sera faite cette vidéo.
 
-Si vous n'avez pas vue la vidéo précédente, vous pouvez aller la voir à partir de la description de cette vidéo, si vous êtes interessez.
+Si vous n'avez pas vu la vidéo précédente, vous pouvez aller la voir à partir de la description de cette vidéo, si vous êtes intéressé.
 
-Cette vidéo sera la plus courte que possible car Blender est immense, il est vasque. Donc il y une tonne de choses à apprendre et je ne veux pas vous ayez beaucoup trop de choses a assimiler d'un coup.
+Cette vidéo sera la plus courte possible car Blender est immense, il est vasque. Donc il y a une tonne de choses à apprendre et je ne veux pas que vous ayez beaucoup trop de choses à assimiler d'un coup.
 
-C'est d'ailleur ce que je ferai sur les prochaines vidéos. Dites-moi si ce format de production vous convient.
+C'est d'ailleurs ce que je ferai sur les prochaines vidéos. Dites-moi si ce format de production vous convient.
+
+Bon, trêve de bavardage et attaquons le vif du sujet. J'espère que vous avez déjà installé Blender. La version de Blender que j'utilise pour ce tutoriel est le 5.5.1.
 
 ----------------------------------- Viewport Navigation Part 1 -------------------------------
+Il y a plusieurs manières d'interagir avec le viewport. Je commence par les contrôles de droite. Le truc avec les différents axes de direction permet de pivoter la vue. Je peux aussi maintenir appuyée la molette de la souris tout en la déplaçant pour avoir le même résultat.
 
-Bon, treve de bavardage et attaquons le vif du sujet. J'espère que vous avez déjà installer Blender. La version de Blender que j'utilise pour ce tutoriel est le 5.5.1.
+Le bouton d'icône avec la loupe permet de zoomer/dézoomer. J'obtiens également le même résultat juste en faisant un scroll avec la molette de la souris.
 
-- Talk about Standard quick nativation control on the viewport.
-- Talk about Focal Length, Clip Start and Clip End, View Lock and View Menu.
+Le bouton d'icône avec la main permet le déplacement latéral dans la scène. Je peux faire la même chose en appuyant la touche `Shift` du clavier suivie de celle de la molette de la souris tout en déplaçant la souris elle-même au moment.
 
+Le bouton d'icône avec la caméra permet de passer dans la vue de la caméra active. Un clique sur le même bouton revient à la vue de la Viewport3D. On peut avoir le même comportement avec la touche `Numpad 0` du clavier.
+
+Enfin, le bouton d'icône avec la grille permet le passage en vue perspective/orthographique. Vous voyez ce qui se passe visuellement lorsque j'appuie sur ce bouton ? C'est le même résultat avec la touche `Numpad 5` du clavier.
+
+La vue orthographique est comme du papier du millimétré. Très utilisé lors des modélisations complexes de modèles 3D comme les créatures, monstres, personnages, etc...
+
+Lorsque j'appuie sur la touche `N` du clavier, il y a un panneau qui s'affiche à droite. Sur ce panneau, il y a plusieurs commandes Blender. Nous allons nous concentrer sur ce qui sert à la Viewport3D.
+
+Le paramètre `Focal Length` contrôle le niveau de zoom et le champ de vision de la vue 3D. Il fonctionne exactement comme l'objectif d'un appareil photo réel.
+
+Regarder bien ce qui se passe lorsque je m'amuse à varier sa valeur. Plus la valeur est grande, plus le cube paraît grand. Plus elle est petite, plus le cube parait petit.
+
+Les paramètres `Clip Start` et `Clip End` définissent la plage de distance minimale et maximale à laquelle les objets sont visibles à l'écran ou dans le rendu final.
+
+Un effet visuel vaut mieux qu'un long discours. Lorsque je prends `Clip Start` et que je varie sa valeur, on constate que tout objet situé plus près de notre point de vue est coupé et devient invisible.
+
+Il faut savoir que l'objet est toujours dans la scène et prend l'espace RAM qu'il est censé prendre. C'est juste que graphiquement, il n'est pas visible - c'est tout.
+
+Lorsque je prends `Clip End`, c'est le même fonctionnement mais en sens inverse. Tout objet situé au-delà de cette limite disparaît à l'horizon.
+
+Maintenant, observons `Lock to Object`. Lorsque j'affecte par exemple `Light`, on peut constater que, lorsque je pivote la vue ou que je zoom, la navigation s'effectue toujours autour de l'origine de cet objet.
+
+C'est la même chose qui se produit lorsque j'affecte `Camera` ou `Cube`. On peut donc conclure qu'il centre et verrouille notre espace de travail sur le centre de gravité de l'objet qu'on choisit de lui assigné.
+
+Si je décide de déplacer le Cube, la vue 3D le suit automatiquement en continu pour le garder au centre de l'écran.
+
+Le seul petit bémol, c'est que tant que cette option reste active, je ne pourrai pas me déplacer latéralement dans la vue librement ailleurs dans la scène. Je vais donc désassigner notre `Cube` pour être libre.
+
+J'espère que vous comprenez tout ce que je dis. De toutes les façons, l'espace commentaires est là pour toutes incompréhensions.
+
+L'option `Lock - Camera to View` permet de déplacer et d'orienter la caméra active directement en naviguant normalement dans la vue 3D.
+
+Passons en vue caméra. Par défaut, lorsqu'on a cette vue et qu'on décide de pivoter, on quitte instantanément la vue de la caméra.
+
+Mais lorsque je coche `Camera to View`, on peut remarquer que le déplacement de la caméra est synchronisé exactement à la vision et à la navigation de la Viewport3D.
+
+Lorsque je coche l'option `Lock Rotation`, je ne peux plus maintenant pivoter quoi que ce soit au niveau de la Viewport3D. Je peux uniquement me déplacer et zoomer.
+
+Lorsque je la décoche, je peux de nouveau pivoter la vue. Voilà tout ce qui à savoir à ce niveau. Si vous avez des questions, l'espace commentaires est là pour ça.
+-----------------------------------------------------------------------------------------------
+
+- Talk View Menu.
 
