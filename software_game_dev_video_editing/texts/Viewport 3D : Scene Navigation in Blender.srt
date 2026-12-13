@@ -22,7 +22,7 @@ Le bouton d'icône avec la main permet le déplacement latéral dans la scène. 
 
 Le bouton d'icône avec la caméra permet de passer dans la vue de la caméra active. Un clique sur le même bouton revient à la vue de la Viewport3D. On peut avoir le même comportement avec la touche `Numpad 0` du clavier.
 
-Enfin, le bouton d'icône avec la grille permet le passage en vue perspective/orthographique. Vous voyez ce qui se passe visuellement lorsque j'appuie sur ce bouton ? C'est le même résultat avec la touche `Numpad 5` du clavier.
+Enfin, le bouton d'icône avec la grille permet le passage en vue perspective ou orthographique. Vous voyez ce qui se passe visuellement lorsque j'appuie sur ce bouton ? C'est le même résultat avec la touche `Numpad 5` du clavier.
 
 La vue orthographique est comme du papier du millimétré. Très utilisé lors des modélisations complexes de modèles 3D comme les créatures, monstres, personnages, etc...
 
@@ -59,7 +59,126 @@ Mais lorsque je coche `Camera to View`, on peut remarquer que le déplacement de
 Lorsque je coche l'option `Lock Rotation`, je ne peux plus maintenant pivoter quoi que ce soit au niveau de la Viewport3D. Je peux uniquement me déplacer et zoomer.
 
 Lorsque je la décoche, je peux de nouveau pivoter la vue. Voilà tout ce qui à savoir à ce niveau. Si vous avez des questions, l'espace commentaires est là pour ça.
------------------------------------------------------------------------------------------------
+----------------------------------- Viewport Navigation Part 2 -------------------------------
+La majorité de tout ce que je viens de dire est également accessible via le menu `View`.
 
-- Talk View Menu.
+L'option `Frame Selected` permet de centrer la caméra de la vue et de zoomer automatiquement sur l'élément ou les éléments actuellement sélectionné(s).
+
+Si je sélectionne un seul élément, cela agit sur cet élément ou du moins pour être plus précis, son point central ou centre de gravité.
+
+Si j'en sélectionne plusieurs, alors tous les éléments sélectionnées seront pris en considération pour centrer et zoomer automatiquement au point central formé par les éléments sélectionnés.
+
+On a le même effet avec la touche point du clavier du pavé numérique. La Numpad .
+
+L'option `Frame All` fait exactement le comportement de `Frame Selected` mais sur l'ensemble des objets présents dans la scène.
+
+Vous allez constater que, même si je sélectionne un ou plusieurs objet(s) dans la scène et que je fait un `Frame All`, cela agit même sur tous les objets dans la scène. Donc la sélection ou non n'a pas d'importance à ce niveau.
+
+L'option `Perspective/Orthographic` fait partie des fonctionnalités qu'on a expliquées vers le début de cette vidéo. Comme d'hab, la touche `Numpad 5` est responsable de son déclenchement.
+
+L'option `Local View` sert à isoler temporairement un ou plusieurs objets sélectionnés dans la vue 3D en masquant tout le reste de la scène.
+
+Si je sélectionne le Cube et que je fait `Toggle Local View`, on constate que tous nos objets Light et Camera ont disparu pour laisser place à notre objet Cube.
+
+Pour quitter ce mode je peut soit cliquer sur l'option `Toggle Local View` encore ou sur `Remove from Local View`. On peut aussi passer par les touches `Numpad /` ou `ALT Numpad /`.
+
+`Numpad /` peut activer et désactiver ce mode tandis que `ALT Numpad /` ne peut que le désactiver. Elle ne permet pas son activation.
+
+Cette fonctionnalité est utile lorsque vous avez une scène très riche en objets et vous souhaitez inspecter ou travailler sur un ou plusieurs objet(s) en particulier.
+
+L'option `Cameras` fait ce que j'ai expliqué un peu plus dans cette vidéo. L'option `Set Active Object as Camera` transforme n'importe quel objet sélectionné dans votre scène en caméra active et bascule immédiatement la vue 3D au champ de vision de cet objet.
+
+Si je sélectionne le Cube et que je fais un `Set Active Object as Camera`, on constate que la vue 3D s'est immédiatement mise dans la perspective du cube.
+
+A ce moment précis, vous devez savoir que la caméra active de notre scène n'est plus la caméra de base de Blender. C'est maintenant le Cube.
+
+Donc, si je fais un `Active Camera`, la vue 3D ira automatiquement à la vision du Cube maintenant, et non celle de la caméra par défaut de Blender.
+
+A chaque fois que je ferai un `Active Camera`, c'est la perspective du Cube qui me sera toujours proposée.
+
+Pour revenir à la caméra de base de Blender comme ce qu'on avait au début de cette vidéo, c'est simple. Il me suffit tout juste de sélectionner la caméra et de faire un `Set Active Object as Camera` et la vue 3D est maintenant sur la caméra de base de Blender.
+
+C'est aussi simple ça. Même si plus tard je fais un `Active Camera`, c'est la vision de la caméra de base de Blender qui me sera toujours proposée au lieu de celle du Cube car on a changé d'objet à utiliser ou considérer en tant que caméra active de la scène.
+
+Si vous sélectionnez plusieurs objets en même temps et que vous faites un `Set Active Object as Camera`, seul le dernier objet sélectionné sera considéré comme caméra active. La caméra active ne peut que se faire sur un et un seul objet à la fois.
+
+L'option `Viewpoint` permet d'aligner instantanément votre angle de vue sur un axe précis (dessus, face, côté, caméra).
+
+Si je clique sur `Camera`, cela s'ajuste directement sur l'angle de vue de l'objet considéré comme la caméra active de la scène - ici dans notre cas, la caméra de base de Blender.
+
+C'est exactement ce que fait l'option `Active Camera` de tout à l'heure. Je pense que ce n'est plus un secret pour personne.
+
+Si je clique sur `Top` ou `Bottom`, la vue 3D s'alignera automatiquement sur l'axe Z. Si je clique sur `Front` ou `Back`, la vue 3D s'alignera automatiquement sur l'axe Y.
+
+Et enfin, si je clique sur `Right` ou `Left`, la vue 3D s'alignera automatiquement sur l'axe X.
+
+Ce sont juste des angles de vue. Tous ces angles de vue sont atteignables par les touches de clavier du pavé numérique.
+
+A chaque fois que je veux me positionner sur un angle de vue, on peut constater que sur la droite de chaque option, la raccourcis clavier la déclenchant est également mentionnée.
+
+Il vous suffit juste de la regarder pour déjà savoir comment se positionner sur un angle de vue juste avec des raccourcis clavier.
+
+Les angles de vue peuvent aider grandement pendant lors de la modélisation de bout en bout d'un objet 3D. Si vous observez bien certains tutoriels sur YouTube, vous verrez que le modélisateur change souvent d'angle de vue. Que cela soit pour modéliser un personnage, une créature ou un objet quelconque.
+
+L'option `Navigation` regroupe toutes les commandes permettant de déplacer, faire pivoter ou incliner votre point de vue dans l'espace 3D, ainsi que des modes de déplacement immersifs.
+
+Pour tout ce qui concerne le déplacement latéral, le pivotement et le zoomage, j'ai déjà expliqué cela beaucoup plus haut dans cette vidéo. Je parlais plutôt des modes de déplacement immersifs.
+
+Si click sur `Zoom Region`, Blender me demande de représenter un cadre dans lequel il utilisera pour faire son zoom.
+
+Donc le processus est simple. Je dessine un cadre et lorsque je relâche la souris, le zoom se fait automatiquement. Plus le cadre est grand, plus le zoom est faible. Plus le cadre est petit, plus le zoom est fort.
+
+Pour annuler l'opération, il suffit juste d'appuyer sur le bouton droit de la souris avant de dessiner le cadre ou avant sa validation juste après avoir dessiné le cadre. Souvenez-vous, la validation se fait lorsqu'on relâche le bouton gauche de la souris.
+
+L'option `Dolly View` permet de faire un zoom linéaire avec le bouton gauche de la souris. Lorsque je m'amuse à le faire, vous voyez ce qui se passe! C'est tout ce qu'elle fait.
+
+L'option `Fly Navigation` permet de piloter la vue 3D comme un drone ou un vaisseau spatial avec une inertie fluide. Légèrement un peu comme une caméra de surveillance d'une certaine manière.
+
+Lorsque je clique sur cette option, vous voyez l'effet que cela produit! On peut l'annuler juste avec le bouton droit de la souris.
+
+C'est d'ailleurs ce qu'on fait sur la plupart des opérations de Blender. Donc ce n'est pas juste seulement pour cette option.
+
+L'option `Walk Navigation`, permet de se déplacer dans la scène 3D à la première personne, exactement comme dans un jeu vidéo (FPS), avec des mouvements directs et sans inertie.
+
+Très intéressant si vous avez bâti un environnement et vous souhaitez vous promener dans la scène. Lorsque je clique sur cette option, vous voyez le résultat!
+
+Utilisez les touches de direction du clavier pour vous déplacer et le mouvement de la souris pour orienter la caméra du FPS.
+
+L'option `Align View` permet d'aligner précisément votre angle de vue par rapport à un objet spécifique et en fonction de l'axe de vue choisi.
+
+Si je fais un `Align View to Active`, la vue 3D s'oriente en fonction de la direction que j'ai choisie. Que cela soit `Top`, `Bottom`, `Front`, `Back`, `Right` ou encore `Left`.
+
+L'option `Align Active Camera to View` téléporte et oriente instantanément votre caméra active pour qu'elle adopte exactement l'angle de vue actuel de votre écran.
+
+Regarder correctement ce qui se passe lorsque je le fais. Constate que la caméra native de Blender s'est ajustée pile-poil sur la vision actuelle de la Viewport3D.
+
+L'option `Align Active Camera to Selected` déplace et oriente automatiquement votre caméra active pour cadrer parfaitement l'objet (ou les objets) que vous avez sélectionné(s), sans changer l'angle de vue actuel de la caméra.
+
+Sélectionnons le Cube. Lorsque je clique sur option, vous voyez automatiquement que la caméra se place de manière à ce que l'on puisse voir correctement le Cube une fois en mode caméra.
+
+Si j'ajoute une Plane dans la scène; je déplace la Plane à une position quelconque; je sélectionne le Cube et la Plane ensuite je passe en mode caméra et je fais un `Align Active Camera to Selected`.
+
+On voit automatiquement que la caméra s'est positionnée de manière à ce qu'on puisse voir correctement le Cube et la Plane que j'ai sélectionnée. C'est le résultat final de cette opération.
+
+L'option `Center Cursor and Frame All` fait deux actions simultanées. La première est de ramener le curseur 3D de Blender à l'origine de la scène.
+
+Je ne vais pas aller dans les détails concernant le curseur de Blender car ce n'est pas la thématique de cette vidéo. Une vidéo dédiée au curseur de Blender est prévue.
+
+Je vous expliquerai tout ce qu'il y a à savoir là-bas en temps et en heure. Je vais éviter de vous embrouiller la tête et passer à la deuxième action, qui n'est rien d'autre que ce que fait l'option `Frame All`.
+
+J'ai déjà expliqué dans cette vidéo, ce que fait l'option `Frame All`. Revenez en arrière dans la vidéo si vous ne vous en souvenez plus.
+
+L'option `Center View to Cursor` déplace le centre de votre vue 3D directement sur l'emplacement actuel du curseur 3D, sans changer votre angle d'orientation ni votre niveau de zoom.
+
+Si je mets le curseur 3D à une position quelconque dans la scène et que je fais un `Center View to Cursor`, la vue 3D s'ajuste automatiquement sur là où se trouve le curseur 3D.
+
+L'option `View Lock to Active` fait exactement ce que j'ai expliqué quand j'étais dans la section `View Lock` niveau du panneau `View` situé à droite. Vous pouvez revenir en arrière dans la vidéo si vous avez oublié.
+
+Pour quitter ce mode, faites juste un `View Lock Clear` et c'est tout. La Viewport3D est de nouveau libre de ses mouvements.
+
+Bon, on a fait le tour sur tout ce qu'il y a à savoir sur la navigation dans Blender grâce à la Viewport3D. On arrive à la fin de cette vidéo.
+
+Si vous avez aimé la vidéo, n'oubliez pas de me laisser un like. Et aussi par la même occasion, abonnez-vous si ce n'est pas déjà fait pour ne surtout pas manquer les prochaines vidéos.
+
+Sur ce, je vous laisse. Portez-vous bien et on se retrouve à la prochaine vidéo.
 
