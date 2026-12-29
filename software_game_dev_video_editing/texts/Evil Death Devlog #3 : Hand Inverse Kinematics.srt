@@ -1,0 +1,10 @@
+----------------------------------------- Introduction --------------------------------------
+Salut! c'est Obrymec, aujourd'hui nous allons voir comment peut-on naviguer dans une scène Blender comme des débutants. Vous allez voir. C'est très très simple.
+
+
+Bon, on a fait le tour sur tout ce qu'il y a à savoir sur la navigation dans Blender grâce à la Viewport3D. On arrive à la fin de cette vidéo.
+
+Si vous avez aimé la vidéo, n'oubliez pas de me laisser un like. Et aussi par la même occasion, abonnez-vous si ce n'est pas déjà fait pour ne surtout pas manquer les prochaines vidéos.
+
+Sur ce, je vous laisse. Portez-vous bien et on se retrouve à la prochaine vidéo.
+
